@@ -1,19 +1,21 @@
 import { useEffect, useState } from "react";
-import { Menu, X } from "lucide-react";
+import { Menu, X, Moon, Sun, Globe } from "lucide-react";
 import { Logo } from "./Logo";
-
-const nav = [
-  { label: "Accueil", href: "#hero" },
-  { label: "À propos", href: "#about" },
-  { label: "Services", href: "#services" },
-  { label: "Réalisations", href: "#portfolio" },
-  { label: "Témoignages", href: "#testimonials" },
-  { label: "Contact", href: "#contact" },
-];
+import { useSettings } from "./settings-context";
 
 export function Navbar() {
+  const { t, theme, toggleTheme, lang, setLang } = useSettings();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+
+  const nav = [
+    { label: t("nav.home"), href: "#hero" },
+    { label: t("nav.about"), href: "#about" },
+    { label: t("nav.services"), href: "#services" },
+    { label: t("nav.portfolio"), href: "#portfolio" },
+    { label: t("nav.testimonials"), href: "#testimonials" },
+    { label: t("nav.contact"), href: "#contact" },
+  ];
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 30);
@@ -46,12 +48,26 @@ export function Navbar() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2">
+          <button
+            onClick={() => setLang(lang === "fr" ? "en" : "fr")}
+            className="hidden sm:inline-flex items-center gap-1.5 h-9 px-3 rounded-full glass text-xs font-semibold uppercase hover:text-primary transition-colors"
+            aria-label="Change language"
+          >
+            <Globe size={14} /> {lang}
+          </button>
+          <button
+            onClick={toggleTheme}
+            className="h-9 w-9 inline-flex items-center justify-center rounded-full glass hover:text-primary transition-colors"
+            aria-label="Toggle theme"
+          >
+            {theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}
+          </button>
           <a
             href="#contact"
             className="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-gradient-primary text-white text-sm font-medium shadow-glow-lg hover:scale-105 transition-transform"
           >
-            Demander un devis
+            {t("nav.quote")}
           </a>
           <button
             onClick={() => setOpen((v) => !v)}
@@ -76,12 +92,18 @@ export function Navbar() {
                 {item.label}
               </a>
             ))}
+            <button
+              onClick={() => setLang(lang === "fr" ? "en" : "fr")}
+              className="self-start inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full glass text-xs font-semibold uppercase"
+            >
+              <Globe size={14} /> {lang === "fr" ? "EN" : "FR"}
+            </button>
             <a
               href="#contact"
               onClick={() => setOpen(false)}
               className="mt-2 inline-flex items-center justify-center px-5 py-3 rounded-full bg-gradient-primary text-white text-sm font-medium"
             >
-              Demander un devis
+              {t("nav.quote")}
             </a>
           </div>
         </div>

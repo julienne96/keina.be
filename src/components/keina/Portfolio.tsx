@@ -2,27 +2,30 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ExternalLink, Eye, X } from "lucide-react";
 import { projects, type Project } from "@/data/site";
+import { useSettings } from "./settings-context";
 
-const categories = ["Tous", "Web", "Mobile", "Enterprise"] as const;
+const categories = ["All", "Web", "Mobile", "Enterprise"] as const;
 type Category = (typeof categories)[number];
 
 export function Portfolio() {
-  const [filter, setFilter] = useState<Category>("Tous");
+  const { t } = useSettings();
+  const [filter, setFilter] = useState<Category>("All");
   const [active, setActive] = useState<Project | null>(null);
 
-  const filtered =
-    filter === "Tous" ? projects : projects.filter((p) => p.category === filter);
+  const filtered = filter === "All" ? projects : projects.filter((p) => p.category === filter);
 
   return (
     <section id="portfolio" className="relative py-24 sm:py-32 bg-card/30">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-10">
           <span className="text-sm font-medium text-primary uppercase tracking-wider">
-            Réalisations
+            {t("portfolio.tag")}
           </span>
           <h2 className="mt-3 text-4xl sm:text-5xl font-bold">
-            Nos <span className="text-gradient-primary">projets phares</span>
+            {t("portfolio.title1")}{" "}
+            <span className="text-gradient-primary">{t("portfolio.title2")}</span>
           </h2>
+          <p className="mt-4 text-muted-foreground">{t("portfolio.subtitle")}</p>
         </div>
 
         <div className="flex flex-wrap justify-center gap-2 mb-10">
@@ -36,7 +39,7 @@ export function Portfolio() {
                   : "glass text-muted-foreground hover:text-foreground"
               }`}
             >
-              {c}
+              {c === "All" ? t("portfolio.all") : c}
             </button>
           ))}
         </div>
@@ -68,16 +71,8 @@ export function Portfolio() {
                         onClick={() => setActive(p)}
                         className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-primary text-white text-sm font-medium"
                       >
-                        <Eye size={16} /> Voir détails
+                        <Eye size={16} /> {t("portfolio.view")}
                       </button>
-                      {p.url && (
-                        <a
-                          href={p.url}
-                          className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass text-foreground text-sm font-medium"
-                        >
-                          <ExternalLink size={16} /> Visiter
-                        </a>
-                      )}
                     </div>
                   </div>
                 </div>
@@ -90,12 +85,12 @@ export function Portfolio() {
                     {p.description}
                   </p>
                   <div className="flex flex-wrap gap-1.5">
-                    {p.tech.map((t) => (
+                    {p.tech.map((tt) => (
                       <span
-                        key={t}
+                        key={tt}
                         className="px-2 py-0.5 rounded-md text-xs bg-muted text-muted-foreground"
                       >
-                        {t}
+                        {tt}
                       </span>
                     ))}
                   </div>
@@ -106,7 +101,6 @@ export function Portfolio() {
         </motion.div>
       </div>
 
-      {/* Modal détail */}
       <AnimatePresence>
         {active && (
           <motion.div
@@ -126,7 +120,7 @@ export function Portfolio() {
               <button
                 onClick={() => setActive(null)}
                 className="absolute top-4 right-4 z-10 h-9 w-9 rounded-full glass grid place-items-center hover:text-primary"
-                aria-label="Fermer"
+                aria-label="Close"
               >
                 <X size={18} />
               </button>
@@ -143,7 +137,9 @@ export function Portfolio() {
                 <p className="mt-3 text-muted-foreground leading-relaxed">{active.description}</p>
 
                 <div className="mt-6">
-                  <h4 className="text-sm font-semibold text-primary mb-2">Fonctionnalités</h4>
+                  <h4 className="text-sm font-semibold text-primary mb-2">
+                    {t("portfolio.features")}
+                  </h4>
                   <ul className="grid sm:grid-cols-2 gap-2">
                     {active.features.map((f) => (
                       <li
@@ -157,14 +153,13 @@ export function Portfolio() {
                 </div>
 
                 <div className="mt-6">
-                  <h4 className="text-sm font-semibold text-primary mb-2">Stack technique</h4>
                   <div className="flex flex-wrap gap-2">
-                    {active.tech.map((t) => (
+                    {active.tech.map((tt) => (
                       <span
-                        key={t}
+                        key={tt}
                         className="px-3 py-1 rounded-full text-xs bg-muted text-foreground"
                       >
-                        {t}
+                        {tt}
                       </span>
                     ))}
                   </div>
@@ -175,7 +170,7 @@ export function Portfolio() {
                     href={active.url}
                     className="mt-7 inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-primary text-white text-sm font-medium glow-green"
                   >
-                    Visiter le projet <ExternalLink size={16} />
+                    {t("portfolio.view")} <ExternalLink size={16} />
                   </a>
                 )}
               </div>

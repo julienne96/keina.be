@@ -1,5 +1,6 @@
 import { Toaster } from "sonner";
 import { createFileRoute } from "@tanstack/react-router";
+import { SettingsProvider } from "@/components/keina/settings-context";
 import { Navbar } from "@/components/keina/Navbar";
 import { Hero } from "@/components/keina/Hero";
 import { About } from "@/components/keina/About";
@@ -18,7 +19,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Keina Group, agence tech au Togo : développement web, applications mobiles, maintenance, réseaux, cybersécurité et bases de données.",
+          "Keina Group, agence tech : développement web, applications mobiles, maintenance, réseaux et cybersécurité.",
       },
       { property: "og:title", content: "Keina Group — Solutions digitales innovantes" },
       {
@@ -33,20 +34,22 @@ export const Route = createFileRoute("/")({
 
 function Index() {
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      <Navbar />
-      <main>
-        <Hero />
-        <About />
-        <Services />
-        <WhyUs />
-        <Portfolio />
-        <Testimonials />
-        <Technologies />
-        <Contact />
-      </main>
-      <Footer />
-      <Toaster theme="dark" position="top-right" richColors />
-    </div>
+    <SettingsProvider>
+      <div className="min-h-screen bg-background text-foreground">
+        <Navbar />
+        <main>
+          <Hero />
+          <About />
+          <Services />
+          <WhyUs />
+          <Portfolio />
+          <Testimonials />
+          <Technologies />
+          <Contact />
+        </main>
+        <Footer />
+        <Toaster position="top-right" richColors />
+      </div>
+    </SettingsProvider>
   );
 }

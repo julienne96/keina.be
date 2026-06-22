@@ -1,21 +1,25 @@
 import { motion } from "framer-motion";
 import { technologies } from "@/data/site";
+import { useSettings } from "./settings-context";
 
 export function Technologies() {
+  const { t } = useSettings();
   return (
     <section id="tech" className="relative py-20 bg-card/30">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center">
         <span className="text-sm font-medium text-primary uppercase tracking-wider">
-          Technologies
+          {t("tech.tag")}
         </span>
         <h2 className="mt-3 text-3xl sm:text-4xl font-bold">
-          Notre <span className="text-gradient-primary">stack</span>
+          {t("tech.title1")}{" "}
+          <span className="text-gradient-primary">{t("tech.title2")}</span>
         </h2>
+        <p className="mt-4 text-muted-foreground max-w-xl mx-auto">{t("tech.subtitle")}</p>
 
         <div className="mt-10 flex flex-wrap justify-center gap-4">
-          {technologies.map((t, i) => (
+          {technologies.map((tech, i) => (
             <motion.div
-              key={t.name}
+              key={tech.name}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
@@ -25,11 +29,11 @@ export function Technologies() {
             >
               <div
                 className="h-10 w-10 mx-auto rounded-lg mb-2 grid place-items-center text-sm font-bold text-white"
-                style={{ background: t.color }}
+                style={{ background: tech.color }}
               >
-                {t.name.slice(0, 2)}
+                {tech.name.slice(0, 2)}
               </div>
-              <div className="text-sm font-medium">{t.name}</div>
+              <div className="text-sm font-medium">{tech.name}</div>
             </motion.div>
           ))}
         </div>

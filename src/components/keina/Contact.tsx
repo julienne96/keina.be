@@ -2,41 +2,42 @@ import { useState, type FormEvent } from "react";
 import { motion } from "framer-motion";
 import { MapPin, Phone, Mail, Clock, Send } from "lucide-react";
 import { toast } from "sonner";
-
-const cards = [
-  {
-    icon: MapPin,
-    title: "Adresse",
-    lines: ["Agoè Camp BIR", "Lomé, Togo"],
-  },
-  {
-    icon: Phone,
-    title: "Téléphones",
-    lines: ["+228 70 00 32 04", "+228 70 02 19 52"],
-  },
-  {
-    icon: Mail,
-    title: "Email",
-    lines: ["keinagroup@keinagroup.com"],
-  },
-  {
-    icon: Clock,
-    title: "Horaires",
-    lines: ["Lun - Ven : 08h - 18h", "Sam : 09h - 14h"],
-  },
-];
-
-const services = [
-  "Développement d'application",
-  "Site web",
-  "Maintenance",
-  "Réseaux & Cybersécurité",
-  "Base de données",
-  "Autre",
-];
+import { useSettings } from "./settings-context";
 
 export function Contact() {
+  const { t } = useSettings();
   const [loading, setLoading] = useState(false);
+
+  const cards = [
+    {
+      icon: MapPin,
+      title: t("contact.address"),
+      lines: ["Kalkoven 29", "1820 Melsbroek, Belgique"],
+    },
+    {
+      icon: Phone,
+      title: t("contact.phone"),
+      lines: ["+32 472 20 17 70"],
+    },
+    {
+      icon: Mail,
+      title: t("contact.email"),
+      lines: ["contact@kbsconstruct.be"],
+    },
+    {
+      icon: Clock,
+      title: t("contact.hours"),
+      lines: [t("contact.hoursVal1"), t("contact.hoursVal2")],
+    },
+  ];
+
+  const services = [
+    t("services.s1.t"),
+    t("services.s2.t"),
+    t("services.s3.t"),
+    t("services.s4.t"),
+    t("services.s5.t"),
+  ];
 
   const onSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -44,7 +45,7 @@ export function Contact() {
     setTimeout(() => {
       setLoading(false);
       (e.target as HTMLFormElement).reset();
-      toast.success("Merci, votre demande a été enregistrée.");
+      toast.success(t("contact.form.success"));
     }, 900);
   };
 
@@ -53,18 +54,16 @@ export function Contact() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-14">
           <span className="text-sm font-medium text-primary uppercase tracking-wider">
-            Contact
+            {t("contact.tag")}
           </span>
           <h2 className="mt-3 text-4xl sm:text-5xl font-bold">
-            Parlons de votre <span className="text-gradient-primary">projet</span>
+            {t("contact.title1")}{" "}
+            <span className="text-gradient-primary">{t("contact.title2")}</span>
           </h2>
-          <p className="mt-4 text-muted-foreground">
-            Une idée, un besoin ? Notre équipe vous répond sous 24h.
-          </p>
+          <p className="mt-4 text-muted-foreground">{t("contact.subtitle")}</p>
         </div>
 
         <div className="grid lg:grid-cols-[1fr_1.2fr] gap-8">
-          {/* Coordonnées */}
           <div className="grid sm:grid-cols-2 gap-4 content-start">
             {cards.map((c, i) => (
               <motion.div
@@ -88,7 +87,6 @@ export function Contact() {
             ))}
           </div>
 
-          {/* Formulaire */}
           <motion.form
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -98,14 +96,14 @@ export function Contact() {
             className="glass rounded-2xl p-6 sm:p-8 space-y-4"
           >
             <div className="grid sm:grid-cols-2 gap-4">
-              <Field label="Nom" name="name" required />
-              <Field label="Email" name="email" type="email" required />
+              <Field label={t("contact.form.name")} name="name" required />
+              <Field label={t("contact.form.email")} name="email" type="email" required />
             </div>
             <div className="grid sm:grid-cols-2 gap-4">
-              <Field label="Téléphone" name="phone" type="tel" />
+              <Field label={t("contact.form.phone")} name="phone" type="tel" />
               <div>
                 <label className="block text-sm mb-1.5 text-muted-foreground">
-                  Service demandé
+                  {t("contact.form.service")}
                 </label>
                 <select
                   name="service"
@@ -121,13 +119,15 @@ export function Contact() {
               </div>
             </div>
             <div>
-              <label className="block text-sm mb-1.5 text-muted-foreground">Message</label>
+              <label className="block text-sm mb-1.5 text-muted-foreground">
+                {t("contact.form.message")}
+              </label>
               <textarea
                 name="message"
                 rows={5}
                 required
                 className="w-full px-4 py-2.5 rounded-lg bg-muted/40 border border-border focus:border-primary focus:ring-1 focus:ring-primary outline-none text-sm resize-none"
-                placeholder="Décrivez votre projet..."
+                placeholder={t("contact.form.placeholder")}
               />
             </div>
             <button
@@ -135,7 +135,7 @@ export function Contact() {
               disabled={loading}
               className="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-gradient-primary text-white font-medium glow-green hover:scale-[1.02] transition-transform disabled:opacity-60"
             >
-              {loading ? "Envoi..." : "Envoyer"} <Send size={16} />
+              {loading ? t("contact.form.sending") : t("contact.form.send")} <Send size={16} />
             </button>
           </motion.form>
         </div>
