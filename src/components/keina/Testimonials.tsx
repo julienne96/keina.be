@@ -2,23 +2,26 @@ import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Quote } from "lucide-react";
 import { testimonials } from "@/data/site";
+import { useSettings } from "./settings-context";
 
 export function Testimonials() {
+  const { t } = useSettings();
   const [i, setI] = useState(0);
 
   useEffect(() => {
-    const t = setInterval(() => setI((v) => (v + 1) % testimonials.length), 5000);
-    return () => clearInterval(t);
+    const timer = setInterval(() => setI((v) => (v + 1) % testimonials.length), 5000);
+    return () => clearInterval(timer);
   }, []);
 
   return (
     <section id="testimonials" className="relative py-24 sm:py-32">
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 text-center">
         <span className="text-sm font-medium text-primary uppercase tracking-wider">
-          Témoignages
+          {t("test.tag")}
         </span>
         <h2 className="mt-3 text-4xl sm:text-5xl font-bold">
-          Ils nous font <span className="text-gradient-primary">confiance</span>
+          {t("test.title1")}{" "}
+          <span className="text-gradient-primary">{t("test.title2")}</span>
         </h2>
 
         <div className="relative mt-12 min-h-[280px]">
@@ -55,7 +58,7 @@ export function Testimonials() {
             <button
               key={k}
               onClick={() => setI(k)}
-              aria-label={`Témoignage ${k + 1}`}
+              aria-label={`Testimonial ${k + 1}`}
               className={`h-2 rounded-full transition-all ${
                 k === i ? "w-8 bg-primary" : "w-2 bg-muted"
               }`}
