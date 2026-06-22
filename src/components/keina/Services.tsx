@@ -5,53 +5,54 @@ import {
   RefreshCw,
   LifeBuoy,
   ShieldCheck,
-  Database,
   type LucideIcon,
 } from "lucide-react";
+import { useSettings } from "./settings-context";
+import type { TranslationKey } from "@/data/i18n";
 
 type Service = {
   icon: LucideIcon;
-  title: string;
-  description: string;
-  points: string[];
+  titleKey: TranslationKey;
+  descKey: TranslationKey;
+  points: [string, string, string];
+  pointsEn: [string, string, string];
 };
 
 const services: Service[] = [
   {
     icon: Code2,
-    title: "Développement d'applications",
-    description: "Création d'applications web et logicielles performantes et sur-mesure.",
+    titleKey: "services.s1.t",
+    descKey: "services.s1.d",
     points: ["Architecture scalable", "Code propre & testé", "Livraison agile"],
+    pointsEn: ["Scalable architecture", "Clean & tested code", "Agile delivery"],
   },
   {
     icon: Globe,
-    title: "Développement de sites web",
-    description: "Sites vitrines, plateformes, e-commerce et SaaS au design moderne.",
+    titleKey: "services.s2.t",
+    descKey: "services.s2.d",
     points: ["Sites vitrines", "E-commerce", "SaaS & plateformes"],
+    pointsEn: ["Showcase sites", "E-commerce", "SaaS & platforms"],
   },
   {
     icon: RefreshCw,
-    title: "Maintenance de site",
-    description: "Garantissez la stabilité et la performance de votre site web dans le temps.",
+    titleKey: "services.s3.t",
+    descKey: "services.s3.d",
     points: ["Correction de bugs", "Optimisation", "Mises à jour & sécurité"],
+    pointsEn: ["Bug fixes", "Optimization", "Updates & security"],
   },
   {
     icon: LifeBuoy,
-    title: "Maintenance informatique",
-    description: "Support, dépannage et installation pour votre parc informatique.",
+    titleKey: "services.s4.t",
+    descKey: "services.s4.d",
     points: ["Support utilisateur", "Dépannage rapide", "Installation matérielle"],
+    pointsEn: ["User support", "Fast troubleshooting", "Hardware setup"],
   },
   {
     icon: ShieldCheck,
-    title: "Réseaux & Cybersécurité",
-    description: "Audit, sécurisation et monitoring de vos infrastructures réseau.",
+    titleKey: "services.s5.t",
+    descKey: "services.s5.d",
     points: ["Audit de sécurité", "Sécurité réseau", "Monitoring 24/7"],
-  },
-  {
-    icon: Database,
-    title: "Gestion de bases de données",
-    description: "Modélisation, optimisation et sauvegarde de vos données critiques.",
-    points: ["SQL & NoSQL", "Optimisation requêtes", "Sauvegardes automatisées"],
+    pointsEn: ["Security audit", "Network security", "24/7 monitoring"],
   },
 ];
 
