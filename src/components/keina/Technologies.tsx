@@ -7,7 +7,7 @@ export function Technologies() {
   return (
     <section id="tech" className="relative py-20 bg-card/30">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center">
-        <span className="text-sm font-medium text-primary uppercase tracking-wider">
+        <span className="section-badge">
           {t("tech.tag")}
         </span>
         <h2 className="mt-3 text-3xl sm:text-4xl font-bold">

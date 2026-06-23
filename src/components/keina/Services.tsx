@@ -5,6 +5,7 @@ import {
   RefreshCw,
   LifeBuoy,
   ShieldCheck,
+  Database,
   type LucideIcon,
 } from "lucide-react";
 import { useSettings } from "./settings-context";
@@ -54,6 +55,13 @@ const services: Service[] = [
     points: ["Audit de sécurité", "Sécurité réseau", "Monitoring 24/7"],
     pointsEn: ["Security audit", "Network security", "24/7 monitoring"],
   },
+  {
+    icon: Database,
+    titleKey: "services.s6.t",
+    descKey: "services.s6.d",
+    points: ["Implémentation Odoo", "Modules sur-mesure", "Formation & support"],
+    pointsEn: ["Odoo implementation", "Custom modules", "Training & support"],
+  },
 ];
 
 export function Services() {
@@ -68,7 +76,7 @@ export function Services() {
           transition={{ duration: 0.5 }}
           className="text-center max-w-2xl mx-auto"
         >
-          <span className="text-sm font-medium text-primary uppercase tracking-wider">
+          <span className="section-badge">
             {t("services.tag")}
           </span>
           <h2 className="mt-3 text-4xl sm:text-5xl font-bold">

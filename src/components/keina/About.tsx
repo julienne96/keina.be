@@ -23,7 +23,7 @@ export function About() {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <span className="text-sm font-medium text-primary uppercase tracking-wider">
+            <span className="section-badge">
               {t("about.tag")}
             </span>
             <h2 className="mt-3 text-4xl sm:text-5xl font-bold leading-tight">

@@ -10,8 +10,8 @@ export function Hero() {
       id="hero"
       className="relative min-h-screen flex items-center overflow-hidden bg-gradient-hero pt-20"
     >
-      {/* Background image */}
-      <div className="absolute inset-0 opacity-40">
+      {/* Background image — brighter, less dimmed */}
+      <div className="absolute inset-0 opacity-80">
         <img
           src={heroImg}
           alt=""
@@ -19,7 +19,8 @@ export function Hero() {
           width={1536}
           height={1024}
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-background/40 via-background/60 to-background" />
+        <div className="absolute inset-0 bg-gradient-to-r from-background/85 via-background/55 to-background/10" />
+        <div className="absolute inset-0 bg-gradient-to-t from-background/70 via-transparent to-transparent" />
       </div>
 
       {/* Floating particles */}
@@ -39,25 +40,25 @@ export function Hero() {
         ))}
       </div>
 
-      <div className="relative mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 py-16 w-full text-center">
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 w-full">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7 }}
+          className="max-w-2xl text-left"
         >
+          <span className="section-badge mb-6">{t("hero.title1")}</span>
           <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold leading-[1.05] mb-6">
-            <span className="text-gradient-primary">{t("hero.title1")}</span>
-            <br />
             <span className="text-foreground">
               {t("hero.title2")}{" "}
               <span className="text-gradient-primary">{t("hero.title3")}</span>{" "}
               {t("hero.title4")}
             </span>
           </h1>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto mb-8 leading-relaxed">
+          <p className="text-lg text-muted-foreground max-w-xl mb-8 leading-relaxed">
             {t("hero.subtitle")}
           </p>
-          <div className="flex flex-wrap justify-center gap-4">
+          <div className="flex flex-wrap gap-4">
             <a
               href="#services"
               className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-gradient-primary text-white font-medium glow-green-lg hover:scale-105 transition-transform"

@@ -1,12 +1,10 @@
-import { Facebook, Linkedin, Twitter, Instagram } from "lucide-react";
+import { Facebook, Linkedin } from "lucide-react";
 import { Logo } from "./Logo";
 import { useSettings } from "./settings-context";
 
 const socials = [
-  { icon: Facebook, href: "#" },
-  { icon: Linkedin, href: "#" },
-  { icon: Twitter, href: "#" },
-  { icon: Instagram, href: "#" },
+  { icon: Facebook, href: "https://www.facebook.com/share/174ZG5eD7e/?mibextid=wwXIfr", label: "Facebook" },
+  { icon: Linkedin, href: "https://www.linkedin.com/company/keinagroup/", label: "LinkedIn" },
 ];
 
 export function Footer() {
@@ -29,12 +27,14 @@ export function Footer() {
               {t("footer.about")}
             </p>
             <div className="mt-5 flex gap-3">
-              {socials.map((s, i) => (
+              {socials.map((s) => (
                 <a
-                  key={i}
+                  key={s.label}
                   href={s.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="h-9 w-9 grid place-items-center rounded-full glass hover:bg-gradient-primary hover:glow-green transition-all"
-                  aria-label="social"
+                  aria-label={s.label}
                 >
                   <s.icon size={16} />
                 </a>
@@ -63,7 +63,7 @@ export function Footer() {
             <ul className="space-y-2 text-sm text-muted-foreground">
               <li>Kalkoven 29, 1820 Melsbroek, Belgique</li>
               <li>+32 472 20 17 70</li>
-              <li>contact@kbsconstruct.be</li>
+              <li>keinagroup@keinagroup.com</li>
             </ul>
           </div>
         </div>
