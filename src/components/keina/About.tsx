@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Code2, Smartphone, Wrench, Shield, Network } from "lucide-react";
+import { Code2, Smartphone, Wrench, Shield, Network, Database } from "lucide-react";
 import { useSettings } from "./settings-context";
 import type { TranslationKey } from "@/data/i18n";
 
@@ -9,6 +9,7 @@ const domains: { icon: typeof Code2; key: TranslationKey }[] = [
   { icon: Wrench, key: "about.d3" },
   { icon: Network, key: "about.d4" },
   { icon: Shield, key: "about.d5" },
+  { icon: Database, key: "about.d6" },
 ];
 
 export function About() {

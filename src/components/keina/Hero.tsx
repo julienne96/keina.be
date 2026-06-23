@@ -47,7 +47,6 @@ export function Hero() {
           transition={{ duration: 0.7 }}
           className="max-w-2xl text-left"
         >
-          <span className="section-badge mb-6">{t("hero.title1")}</span>
           <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold leading-[1.05] mb-6">
             <span className="text-foreground">
               {t("hero.title2")}{" "}
