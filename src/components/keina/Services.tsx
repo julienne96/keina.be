@@ -5,6 +5,7 @@ import {
   RefreshCw,
   LifeBuoy,
   ShieldCheck,
+  Database,
   type LucideIcon,
 } from "lucide-react";
 import { useSettings } from "./settings-context";
@@ -53,6 +54,13 @@ const services: Service[] = [
     descKey: "services.s5.d",
     points: ["Audit de sécurité", "Sécurité réseau", "Monitoring 24/7"],
     pointsEn: ["Security audit", "Network security", "24/7 monitoring"],
+  },
+  {
+    icon: Database,
+    titleKey: "services.s6.t",
+    descKey: "services.s6.d",
+    points: ["Implémentation Odoo", "Modules sur-mesure", "Formation & support"],
+    pointsEn: ["Odoo implementation", "Custom modules", "Training & support"],
   },
 ];
 

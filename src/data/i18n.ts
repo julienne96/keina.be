@@ -52,6 +52,8 @@ export const translations = {
     "services.s4.d": "Support, dépannage et installation pour votre parc informatique.",
     "services.s5.t": "Réseaux & Cybersécurité",
     "services.s5.d": "Audit, sécurisation et monitoring de vos infrastructures réseau.",
+    "services.s6.t": "Solution ERP (Odoo)",
+    "services.s6.d": "Mise en place et personnalisation d'Odoo pour digitaliser toute votre entreprise.",
 
     // WhyUs
     "why.tag": "Pourquoi nous choisir",
@@ -160,6 +162,8 @@ export const translations = {
     "services.s4.d": "Support, troubleshooting and installation for your IT equipment.",
     "services.s5.t": "Networks & Cybersecurity",
     "services.s5.d": "Audit, hardening and monitoring of your network infrastructure.",
+    "services.s6.t": "ERP Solution (Odoo)",
+    "services.s6.d": "Odoo setup and customization to digitalize your entire business.",
 
     "why.tag": "Why choose us",
     "why.title1": "",
