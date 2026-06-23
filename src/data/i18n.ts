@@ -34,6 +34,7 @@ export const translations = {
     "about.d3": "Maintenance",
     "about.d4": "Réseaux",
     "about.d5": "Cybersécurité",
+    "about.d6": "Solution ERP (Odoo)",
 
     // Services
     "services.tag": "Nos services",
@@ -146,6 +147,7 @@ export const translations = {
     "about.d3": "Maintenance",
     "about.d4": "Networks",
     "about.d5": "Cybersecurity",
+    "about.d6": "ERP solution (Odoo)",
 
     "services.tag": "Our services",
     "services.title1": "End-to-end",

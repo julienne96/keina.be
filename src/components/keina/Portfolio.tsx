@@ -1,6 +1,11 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ExternalLink, Eye, X } from "lucide-react";
+import { Swiper, SwiperSlide } from "swiper/react";
+import { Autoplay, Navigation, Pagination } from "swiper/modules";
+import "swiper/css";
+import "swiper/css/navigation";
+import "swiper/css/pagination";
 import { projects, type Project } from "@/data/site";
 import { useSettings } from "./settings-context";
 
@@ -124,11 +129,32 @@ export function Portfolio() {
               >
                 <X size={18} />
               </button>
-              <img
-                src={active.image}
-                alt={active.title}
-                className="w-full aspect-video object-cover"
-              />
+              {active.gallery && active.gallery.length > 1 ? (
+                <Swiper
+                  modules={[Autoplay, Navigation, Pagination]}
+                  navigation
+                  pagination={{ clickable: true }}
+                  autoplay={{ delay: 3500, disableOnInteraction: false }}
+                  loop
+                  className="w-full aspect-video bg-muted [&_.swiper-button-next]:text-primary [&_.swiper-button-prev]:text-primary [&_.swiper-pagination-bullet-active]:bg-primary"
+                >
+                  {active.gallery.map((src, i) => (
+                    <SwiperSlide key={i}>
+                      <img
+                        src={src}
+                        alt={`${active.title} – ${i + 1}`}
+                        className="w-full h-full object-contain bg-muted"
+                      />
+                    </SwiperSlide>
+                  ))}
+                </Swiper>
+              ) : (
+                <img
+                  src={active.image}
+                  alt={active.title}
+                  className="w-full aspect-video object-cover"
+                />
+              )}
               <div className="p-7">
                 <span className="text-xs text-primary uppercase tracking-wider">
                   {active.category}

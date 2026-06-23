@@ -68,9 +68,8 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 pt-6 border-t border-border flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-muted-foreground">
+        <div className="mt-12 pt-6 border-t border-border flex items-center justify-center gap-3 text-xs text-muted-foreground">
           <div>{t("footer.rights")}</div>
-          <div>{t("footer.made")}</div>
         </div>
       </div>
     </footer>
