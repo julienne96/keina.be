@@ -18,7 +18,7 @@ export function Portfolio() {
     <section id="portfolio" className="relative py-24 sm:py-32 bg-card/30">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-10">
-          <span className="text-sm font-medium text-primary uppercase tracking-wider">
+          <span className="section-badge">
             {t("portfolio.tag")}
           </span>
           <h2 className="mt-3 text-4xl sm:text-5xl font-bold">

@@ -76,7 +76,7 @@ export function Services() {
           transition={{ duration: 0.5 }}
           className="text-center max-w-2xl mx-auto"
         >
-          <span className="text-sm font-medium text-primary uppercase tracking-wider">
+          <span className="section-badge">
             {t("services.tag")}
           </span>
           <h2 className="mt-3 text-4xl sm:text-5xl font-bold">

@@ -16,7 +16,7 @@ export function Testimonials() {
   return (
     <section id="testimonials" className="relative py-24 sm:py-32">
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 text-center">
-        <span className="text-sm font-medium text-primary uppercase tracking-wider">
+        <span className="section-badge">
           {t("test.tag")}
         </span>
         <h2 className="mt-3 text-4xl sm:text-5xl font-bold">
