@@ -17,7 +17,7 @@ export function Contact() {
     {
       icon: Phone,
       title: t("contact.phone"),
-      lines: ["+32 472 20 17 70"],
+      lines: ["+32 0471557921"],
     },
     {
       icon: Mail,
