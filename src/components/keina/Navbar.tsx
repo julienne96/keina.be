@@ -45,10 +45,8 @@ export function Navbar() {
 
   return (
     <header
-      className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? "bg-background/85 backdrop-blur-lg border-b border-border shadow-card"
-          : "bg-transparent"
+      className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 bg-white border-b border-black/10 shadow-sm ${
+        scrolled ? "shadow-md" : ""
       }`}
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
@@ -59,7 +57,7 @@ export function Navbar() {
             <a
               key={item.href}
               href={item.href}
-              className="text-sm text-muted-foreground hover:text-primary transition-colors relative group"
+              className="text-sm text-gray-700 hover:text-primary transition-colors relative group"
             >
               {item.label}
               <span className="absolute -bottom-1 left-0 w-0 h-px bg-primary group-hover:w-full transition-all duration-300" />
@@ -70,14 +68,14 @@ export function Navbar() {
         <div className="flex items-center gap-2">
           <button
             onClick={() => setLang(lang === "fr" ? "en" : "fr")}
-            className="hidden sm:inline-flex items-center gap-1.5 h-9 px-3 rounded-full glass text-xs font-semibold uppercase hover:text-primary transition-colors"
+            className="hidden sm:inline-flex items-center gap-1.5 h-9 px-3 rounded-full bg-gray-100 text-gray-700 text-xs font-semibold uppercase hover:text-primary hover:bg-gray-200 transition-colors"
             aria-label="Change language"
           >
             <Globe size={14} /> {lang}
           </button>
           <button
             onClick={toggleTheme}
-            className="h-9 w-9 inline-flex items-center justify-center rounded-full glass hover:text-primary transition-colors"
+            className="h-9 w-9 inline-flex items-center justify-center rounded-full bg-gray-100 text-gray-700 hover:text-primary hover:bg-gray-200 transition-colors"
             aria-label="Toggle theme"
           >
             {theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}
@@ -93,7 +91,7 @@ export function Navbar() {
             aria-label="Menu"
             aria-expanded={open}
             aria-controls="mobile-menu"
-            className="lg:hidden relative h-10 w-10 inline-flex items-center justify-center rounded-full glass text-foreground hover:text-primary transition-colors active:scale-95"
+            className="lg:hidden relative h-10 w-10 inline-flex items-center justify-center rounded-full bg-gray-100 text-gray-700 hover:text-primary hover:bg-gray-200 transition-colors active:scale-95"
           >
             <span className="relative block h-4 w-5">
               <span
@@ -124,12 +122,12 @@ export function Navbar() {
         aria-hidden={!open}
       >
         <div
-          className="absolute inset-0 bg-background/60 backdrop-blur-sm"
+          className="absolute inset-0 bg-black/20 backdrop-blur-sm"
           onClick={() => setOpen(false)}
         />
         <div
           id="mobile-menu"
-          className={`relative bg-background/95 backdrop-blur-xl border-b border-border shadow-card transition-all duration-300 ease-out ${
+          className={`relative bg-white border-b border-black/10 shadow-card transition-all duration-300 ease-out ${
             open ? "translate-y-0 opacity-100" : "-translate-y-4 opacity-0"
           }`}
         >
@@ -140,7 +138,7 @@ export function Navbar() {
                 href={item.href}
                 onClick={() => setOpen(false)}
                 style={{ transitionDelay: open ? `${i * 40}ms` : "0ms" }}
-                className={`py-3 px-3 rounded-lg text-base font-medium text-foreground hover:text-primary hover:bg-primary/5 transition-all duration-300 ${
+                className={`py-3 px-3 rounded-lg text-base font-medium text-gray-800 hover:text-primary hover:bg-primary/5 transition-all duration-300 ${
                   open ? "translate-x-0 opacity-100" : "-translate-x-2 opacity-0"
                 }`}
               >
@@ -151,13 +149,13 @@ export function Navbar() {
             <div className="mt-4 flex items-center gap-2">
               <button
                 onClick={() => setLang(lang === "fr" ? "en" : "fr")}
-                className="flex-1 inline-flex items-center justify-center gap-1.5 h-11 px-4 rounded-full glass text-xs font-semibold uppercase"
+                className="flex-1 inline-flex items-center justify-center gap-1.5 h-11 px-4 rounded-full bg-gray-100 text-gray-700 text-xs font-semibold uppercase"
               >
                 <Globe size={14} /> {lang === "fr" ? "EN" : "FR"}
               </button>
               <button
                 onClick={toggleTheme}
-                className="h-11 w-11 inline-flex items-center justify-center rounded-full glass"
+                className="h-11 w-11 inline-flex items-center justify-center rounded-full bg-gray-100 text-gray-700"
                 aria-label="Toggle theme"
               >
                 {theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}
