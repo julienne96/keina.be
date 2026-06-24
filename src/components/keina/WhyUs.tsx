@@ -6,9 +6,9 @@ import type { TranslationKey } from "@/data/i18n";
 type StatDef = { icon: LucideIcon; target: number; suffix: string; key: TranslationKey };
 
 const stats: StatDef[] = [
-  { icon: Award, target: 50, suffix: "+", key: "why.stat1" },
+  { icon: Award, target: 10, suffix: "+", key: "why.stat1" },
   { icon: Users, target: 20, suffix: "+", key: "why.stat2" },
-  { icon: Clock, target: 5, suffix: "+", key: "why.stat3" },
+  { icon: Clock, target: 3, suffix: "+", key: "why.stat3" },
   { icon: Headphones, target: 24, suffix: "/7", key: "why.stat4" },
 ];
 
