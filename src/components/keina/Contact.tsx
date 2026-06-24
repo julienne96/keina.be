@@ -12,7 +12,7 @@ export function Contact() {
     {
       icon: MapPin,
       title: t("contact.address"),
-      lines: ["Kalkoven 29", "1820 Melsbroek, Belgique"],
+      lines: ["Stokteloopstraat 64", "2400 Mol, Belgique"],
     },
     {
       icon: Phone,
