@@ -62,7 +62,7 @@ export function Footer() {
             <h4 className="font-semibold mb-4">{t("footer.contact")}</h4>
             <ul className="space-y-2 text-sm text-muted-foreground">
               <li>Stokteloopstraat 64, 2400 Mol, Belgique</li>
-              <li>+32 472 20 17 70</li>
+              <li>+32 0471557921</li>
               <li>keinagroup@keinagroup.com</li>
             </ul>
           </div>
